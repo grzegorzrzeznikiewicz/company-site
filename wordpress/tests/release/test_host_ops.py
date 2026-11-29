@@ -369,6 +369,7 @@ time.sleep(30)
             self.assertEqual({'operation_id': req['operation_id'], 'git_sha': req['git_sha'], 'image': req['image'],
                               'accept_data_loss_without_backup': True, 'scope': 'standard'}, waiver)
             for bad in ({'accept_data_loss_without_backup': False}, {'accept_data_loss_without_backup': 'yes'},
+                        {'accept_data_loss_without_backup': 1}, [], 
                         {'accept_data_loss_without_backup': True, 'until': 'never'}, {}):
                 with self.subTest(record=bad):
                     self.config['standard_release_without_backup'] = bad
