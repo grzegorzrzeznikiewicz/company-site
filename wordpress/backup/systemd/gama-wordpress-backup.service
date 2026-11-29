@@ -1,0 +1,11 @@
+[Unit]
+Description=Gama WordPress daily off-host backup (GSWEB-24)
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/gama-wordpress-backup-adapter scheduled
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=idle

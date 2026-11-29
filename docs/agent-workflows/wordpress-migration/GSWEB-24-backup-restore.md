@@ -47,3 +47,7 @@ namespace, creates unique content and media, backs up that deployment model,
 restores database and uploads with the exact image into a fresh namespace,
 compares the image, database identity and media SHA-256, records elapsed time,
 and then removes only its labelled source and drill resources.
+
+The production off-host copy, retention and restore drill are implemented by
+the backup adapter in `wordpress/backup/` (install and host configuration:
+`wordpress/backup/INSTALL.md`). Every standard release requires its evidence.

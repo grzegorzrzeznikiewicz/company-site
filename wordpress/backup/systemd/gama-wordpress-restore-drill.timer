@@ -1,0 +1,9 @@
+[Unit]
+Description=Twice-monthly Gama WordPress restore drill
+
+[Timer]
+OnCalendar=*-*-01,15 03:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
