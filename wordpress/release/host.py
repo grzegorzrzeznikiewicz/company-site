@@ -145,6 +145,27 @@ def validate_backup_waiver(record, request):
     return json_object(json.dumps(record))
 
 
+def validate_standard_backup_waiver(record, request):
+    """The owner may run standard releases without a data backup (GSWEB-24).
+
+    The host-config record is the owner's standing decision; the returned
+    waiver binds it to this exact release in the journal.
+    """
+    fields = {'operation_id', 'git_sha', 'image'}
+    require(request['kind'] == 'standard' and type(record) is dict
+            and set(record) == fields | {'accept_data_loss_without_backup', 'scope'}
+            and record['accept_data_loss_without_backup'] is True and record['scope'] == 'standard'
+            and all(record[key] == request[key] for key in fields),
+            'standard backup waiver must bind this exact standard release')
+    return json_object(json.dumps(record))
+
+
+def validate_waiver(record, request):
+    if request['kind'] == 'standard':
+        return validate_standard_backup_waiver(record, request)
+    return validate_backup_waiver(record, request)
+
+
 def validate_smtp_deferral(record, request):
     """An owner may defer mail delivery only for one exact first cutover."""
     fields = {'operation_id', 'git_sha', 'image', 'authorization_ref'}
@@ -216,7 +237,7 @@ def _locked(request, root, ops):
     if not recovery and ops.current_main_sha() != request['git_sha']:
         return {'status': 'skipped', 'operation_id': request['operation_id'], 'reason': 'superseded-main'}
     waiver = ops.preflight(request)
-    if waiver is not None: waiver = validate_backup_waiver(waiver, request)
+    if waiver is not None: waiver = validate_waiver(waiver, request)
     smtp_deferral = getattr(ops, 'smtp_deferral', None)
     if smtp_deferral is not None:
         smtp_deferral = validate_smtp_deferral(smtp_deferral, request)
@@ -267,7 +288,7 @@ def _locked(request, root, ops):
                'prior': prior, 'status': 'preparing', 'backup': None}
     if waiver is not None:
         journal['backup_waiver'] = waiver
-        journal['authorization_ref'] = request['authorization_ref']
+        if first: journal['authorization_ref'] = request['authorization_ref']
     if smtp_deferral is not None:
         journal['smtp_deferral'] = smtp_deferral
     if incident is not None: journal['previous_incident'] = incident

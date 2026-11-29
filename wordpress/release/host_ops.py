@@ -300,6 +300,11 @@ class HostOps:
         waiver = None
         if request['kind'] == 'first-cutover' and 'first_cutover_without_backup' in self.config:
             waiver = validate_backup_waiver(self.config['first_cutover_without_backup'], request)
+        if request['kind'] == 'standard' and 'standard_release_without_backup' in self.config:
+            require(self.config['standard_release_without_backup'] == {'accept_data_loss_without_backup': True},
+                    'standard backup waiver must be the exact owner decision record')
+            waiver = {key: request[key] for key in ('operation_id', 'git_sha', 'image')}
+            waiver.update(accept_data_loss_without_backup=True, scope='standard')
         self.smtp_deferral = None
         if request['kind'] == 'first-cutover' and 'first_cutover_without_smtp' in self.config:
             self.smtp_deferral = validate_smtp_deferral(self.config['first_cutover_without_smtp'], request)
