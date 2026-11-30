@@ -18,7 +18,8 @@ RUN set -eux; \
         exit 1 \
         ;; \
     esac; \
-    curl --fail --location --proto '=https' --tlsv1.2 --output /tmp/libnss3-tools.deb "$package_url"; \
+    curl --fail --location --proto '=https' --tlsv1.2 --retry 6 --retry-all-errors --retry-delay 10 \
+      --output /tmp/libnss3-tools.deb "$package_url"; \
     echo "$package_sha256  /tmp/libnss3-tools.deb" | sha256sum --check --strict; \
     test "$(dpkg-deb --field /tmp/libnss3-tools.deb Package)" = 'libnss3-tools'; \
     test "$(dpkg-deb --field /tmp/libnss3-tools.deb Version)" = '2:3.98-1ubuntu0.2'; \
