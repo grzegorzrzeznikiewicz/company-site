@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 runtime="$ROOT_DIR/tests/release-https-runtime.sh"
-image='wordpress:7.1.5-php8.4-apache@sha256:98a3fba3639b89fe1ade0cf6d37e61bc8934de872cf26d9dc5286962b554e3d1'
+image='wordpress:7.1.5-php8.4-apache@sha256:7aa67f566e296026d1c318fd052d8d32dca54382cf834a8083c147a5ecc53f23'
 suffix="$RANDOM-$$"
 unbound_container="gama-release-https-port-empty-$suffix"
 bound_container="gama-release-https-port-bound-$suffix"

@@ -41,7 +41,7 @@ printf '%s\n' '#!/usr/bin/env bash' \
   'if [[ "$kind" == compose ]]; then' \
   '  case " $* " in' \
   '    *" up --detach --wait db wordpress "*) [[ "$FAKE_DOCKER_MODE" == cleanup-query-failure-success ]] && exit 0; exit 88 ;;' \
-  '    *" run --rm --no-deps wp core version "*) printf "%s\\n" 7.1; exit 0 ;;' \
+  '    *" run --rm --no-deps wp core version "*) printf "%s\\n" 7.1.5; exit 0 ;;' \
   '    *" run --rm --no-deps wp eval "*"version_compare(PHP_VERSION"*) printf "%s\\n" 8.4.25; exit 0 ;;' \
   '    *" run --rm --no-deps wp eval "*) printf "%s\\n" lifecycle-and-side-effects-ok; exit 0 ;;' \
   '    *" run --rm --no-deps wp theme list --status=active --field=name "*) printf "%s\\n" twentytwentyfive; exit 0 ;;' \
