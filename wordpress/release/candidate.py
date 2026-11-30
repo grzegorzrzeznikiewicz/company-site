@@ -307,6 +307,9 @@ def build_candidate(arguments):
         _run(
             [
                 'docker', 'build', '--platform', platform,
+                # One plain image manifest: the host accepts only a single
+                # docker/OCI manifest whose config is the CI-tested image ID.
+                '--provenance=false', '--sbom=false',
                 '--file', str(REPOSITORY_ROOT / 'wordpress/runtime/Dockerfile'),
                 '--build-arg', 'GAMA_GIT_SHA={0}'.format(git_sha),
                 '--build-arg', 'GAMA_RELEASE_MARKER={0}'.format(marker),
