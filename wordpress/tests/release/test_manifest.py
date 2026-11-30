@@ -39,7 +39,7 @@ def literal_valid_manifest():
             'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
         ),
         'packages': [
-            {'name': 'wordpress', 'version': '7.1.0'},
+            {'name': 'wordpress', 'version': '7.1.5'},
             {'name': 'theme/gama-software', 'version': '0.4.1'},
             {'name': 'plugin/gama-contact', 'version': '0.3.2'},
             {'name': 'plugin/gama-seo', 'version': '0.1.0'},
@@ -110,7 +110,7 @@ class ManifestValidationTest(unittest.TestCase):
         release['packages'][0]['version'] = 'tampered'
         release['evidence'][0]['status'] = 'failed'
 
-        self.assertEqual('7.1.0', validated['packages'][0]['version'])
+        self.assertEqual('7.1.5', validated['packages'][0]['version'])
         self.assertEqual('passed', validated['evidence'][0]['status'])
 
     def test_binds_every_provenance_field_exactly(self):
@@ -418,7 +418,7 @@ class ManifestParsingTest(unittest.TestCase):
         source = literal_valid_manifest()
         parsed = parse_manifest(json.dumps(source))
         source['packages'][0]['version'] = 'tampered'
-        self.assertEqual('7.1.0', parsed['packages'][0]['version'])
+        self.assertEqual('7.1.5', parsed['packages'][0]['version'])
 
     @unittest.skipIf(
         MANIFEST_IMPORT_ERROR is not None,

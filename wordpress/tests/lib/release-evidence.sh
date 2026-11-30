@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-GAMA_RELEASE_EVIDENCE_IMAGE='wordpress:7.1.0-php8.4-apache@sha256:b8f37de278183840a09f5a4b5bf5ec9f09177a9984d2fe5cc072b4388128bd9d'
+GAMA_RELEASE_EVIDENCE_IMAGE='wordpress:7.1.5-php8.4-apache@sha256:7aa67f566e296026d1c318fd052d8d32dca54382cf834a8083c147a5ecc53f23'
 GAMA_RELEASE_EVIDENCE_ACQUIRED_TOKEN=''
 
 gama_release_evidence_acquire_volume() {

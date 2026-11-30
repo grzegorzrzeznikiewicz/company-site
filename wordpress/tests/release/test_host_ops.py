@@ -158,13 +158,13 @@ elif a in [['ps','--filter','label=com.docker.compose.project=gama-wp-production
 elif a in [['inspect','--format','{{.State.Health.Status}}',c] for c in ('wp','db')]: print('healthy')
 elif a == ['inspect','--format',r'{{range .Mounts}}{{if eq .Destination "/var/www/html/wp-content/uploads"}}{{.Name}}{{"\\n"}}{{end}}{{end}}','wp']: print('gama-wp-production_uploads')
 elif a == ['exec','db','sh','-ec','exec mariadb-dump --host=127.0.0.1 --user="$MARIADB_USER" --password="$MARIADB_PASSWORD" --single-transaction --quick --skip-lock-tables --default-character-set=utf8mb4 "$MARIADB_DATABASE"']: print('CREATE TABLE fixture (id INT);')
-elif a == ['run','--rm','--network','none','--volume','gama-wp-production_uploads:/source:ro','--entrypoint','tar','wordpress:7.1.0-php8.4-apache@sha256:b8f37de278183840a09f5a4b5bf5ec9f09177a9984d2fe5cc072b4388128bd9d','-C','/source','-cf','-','.']:
+elif a == ['run','--rm','--network','none','--volume','gama-wp-production_uploads:/source:ro','--entrypoint','tar','wordpress:7.1.5-php8.4-apache@sha256:7aa67f566e296026d1c318fd052d8d32dca54382cf834a8083c147a5ecc53f23','-C','/source','-cf','-','.']:
     import io,tarfile
     stream=io.BytesIO()
     with tarfile.open(fileobj=stream,mode='w') as archive:
         info=tarfile.TarInfo('fixture.txt'); info.size=5; archive.addfile(info,io.BytesIO(b'media'))
     sys.stdout.buffer.write(stream.getvalue())
-elif a == ['exec','wp','php','-r','include "/var/www/html/wp-includes/version.php"; echo $wp_version;']: print('7.1.0')
+elif a == ['exec','wp','php','-r','include "/var/www/html/wp-includes/version.php"; echo $wp_version;']: print('7.1.5')
 elif a == ['inspect','--format','{{.Config.Image}}','db']: print('mariadb:10.11.18-jammy@sha256:'+'9'*64)
 elif a == ['inspect','--format','{{.Config.Image}}','wp']: print(data['image'])
 elif a == ['inspect','--format','{{.Image}}','wp']: print('sha256:'+'d'*64)
