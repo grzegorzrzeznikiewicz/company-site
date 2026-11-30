@@ -189,6 +189,7 @@ if args and args[0] == 'build':
     iidfile = Path(args[iid_index + 1])
     expected = [
         'build', '--platform', platform,
+        '--provenance=false', '--sbom=false',
         '--file', str(Path(root) / 'wordpress/runtime/Dockerfile'),
         '--build-arg', 'GAMA_GIT_SHA=' + git_sha,
         '--build-arg', 'GAMA_RELEASE_MARKER=' + marker,

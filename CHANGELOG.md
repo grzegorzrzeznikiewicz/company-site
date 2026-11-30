@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Release images are built without BuildKit provenance/SBOM attestations, so
+  the registry holds one plain manifest that the production host accepts
+  (the CI runner's Docker started publishing an OCI index; GSWEB-24).
 - Standard production releases can run without an off-host backup when the
   host configuration holds the owner's `standard_release_without_backup`
   record (GSWEB-24). The bound waiver is recorded in the release journal.
