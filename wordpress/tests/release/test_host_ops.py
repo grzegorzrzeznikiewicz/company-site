@@ -355,6 +355,28 @@ time.sleep(30)
         with self.assertRaises(ReleaseValidationError): self.ops.preflight(request())
         self.assertFalse((self.root / 'calls').exists())
 
+    def test_standard_release_without_backup_needs_exact_owner_record_and_no_adapter(self):
+        req = request()
+        env = self.root / 'production.env'; env.write_text(''); env.chmod(0o600)
+        self.config.update(wordpress_root=str(self.root), env_file=str(env), github_token_file=str(env),
+                           smtp_recipient='controlled@example.test',
+                           standard_release_without_backup={'accept_data_loss_without_backup': True})
+        with mock.patch.object(self.ops, '_repo', return_value=self.root), \
+                mock.patch.object(self.ops, '_api', return_value=None), \
+                mock.patch.object(self.ops, '_evidence', side_effect=AssertionError('no backup adapter')), \
+                mock.patch('wordpress.release.host_ops._recheck', return_value={'operation':'standard'}):
+            waiver = self.ops.preflight(req)
+            self.assertEqual({'operation_id': req['operation_id'], 'git_sha': req['git_sha'], 'image': req['image'],
+                              'accept_data_loss_without_backup': True, 'scope': 'standard'}, waiver)
+            for bad in ({'accept_data_loss_without_backup': False}, {'accept_data_loss_without_backup': 'yes'},
+                        {'accept_data_loss_without_backup': 1}, [], 
+                        {'accept_data_loss_without_backup': True, 'until': 'never'}, {}):
+                with self.subTest(record=bad):
+                    self.config['standard_release_without_backup'] = bad
+                    with self.assertRaises(ReleaseValidationError): self.ops.preflight(req)
+            self.config.pop('standard_release_without_backup')
+            with self.assertRaises(ReleaseValidationError): self.ops.preflight(req)
+
     def test_first_cutover_waiver_prepares_routing_without_fake_backup_evidence(self):
         req = request(); req.update(kind='first-cutover', authorization_ref='approval-101')
         waiver = {key: req[key] for key in ('operation_id', 'git_sha', 'image', 'authorization_ref')}
