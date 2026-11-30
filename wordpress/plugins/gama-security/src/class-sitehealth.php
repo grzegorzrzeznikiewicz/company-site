@@ -19,6 +19,11 @@ namespace GamaSoftware\Security;
 final class SiteHealth {
 	public const TEST_ID = 'gama_release_managed_updates';
 
+	/** Translated label shared by the test registration and its result. */
+	private static function label(): string {
+		return __( 'WordPress updates are delivered by the release pipeline', 'gama-security' );
+	}
+
 	/** Register the Site Health filter. */
 	public function register(): void {
 		add_filter( 'site_status_tests', array( $this, 'filter_tests' ) );
@@ -43,7 +48,7 @@ final class SiteHealth {
 
 		unset( $tests['async']['background_updates'], $tests['direct']['background_updates'] );
 		$tests['direct'][ self::TEST_ID ] = array(
-			'label' => __( 'WordPress updates are delivered by the release pipeline', 'gama-security' ),
+			'label' => self::label(),
 			'test'  => array( $this, 'release_managed_updates_test' ),
 		);
 
@@ -57,13 +62,13 @@ final class SiteHealth {
 	 */
 	public function release_managed_updates_test(): array {
 		return array(
-			'label'       => __( 'WordPress updates are delivered by the release pipeline', 'gama-security' ),
+			'label'       => self::label(),
 			'status'      => 'good',
 			'badge'       => array(
 				'label' => __( 'Security', 'gama-security' ),
 				'color' => 'blue',
 			),
-			'description' => '<p>' . esc_html__( 'Automatic background updates are disabled on purpose: WordPress core, themes and plugins are shipped as an immutable, digest-pinned image through the release pipeline. The WordPress version test above still reports any pending core release, which must be applied by bumping the image in the repository.', 'gama-security' ) . '</p>',
+			'description' => '<p>' . esc_html__( 'Automatic background updates are disabled on purpose: WordPress core, themes and plugins are shipped as an immutable, digest-pinned image through the release pipeline. The WordPress version test still reports any pending core release, which must be applied by bumping the image in the repository.', 'gama-security' ) . '</p>',
 			'actions'     => '',
 			'test'        => self::TEST_ID,
 		);

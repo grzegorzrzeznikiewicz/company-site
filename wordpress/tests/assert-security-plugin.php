@@ -1,5 +1,5 @@
 <?php
-/** Assert the GSWEB-23 security plugin source contract. */
+/** Assert the GSWEB-23/GSWEB-33 security plugin source contract. */
 
 declare(strict_types=1);
 
@@ -58,4 +58,4 @@ if ( ! str_contains( $bootstrap, 'src/class-sitehealth.php' ) || ! str_contains(
 	$fail( 'site health policy is not registered' );
 }
 
-fwrite( STDOUT, "GSWEB-23 role and security plugin source contract passed.\n" );
+fwrite( STDOUT, "GSWEB-23/GSWEB-33 role, security and Site Health plugin source contract passed.\n" );
