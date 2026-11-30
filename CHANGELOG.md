@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Standard production releases can run without an off-host backup when the
+  host configuration holds the owner's `standard_release_without_backup`
+  record (GSWEB-24). The bound waiver is recorded in the release journal.
+
 ## 2.0.0 — WordPress only (GSWEB-30)
 
 - Retired the React/Vite frontend, the Symfony 8 contact API and EasyAdmin

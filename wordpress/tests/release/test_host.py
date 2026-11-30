@@ -242,6 +242,32 @@ class HostTests(unittest.TestCase):
         self.assertEqual('deferred', result.get('smtp_verification'))
         self.assertEqual(record, self.read('operation.json').get('smtp_deferral'))
 
+    def test_standard_release_without_backup_records_bound_waiver_and_skips_backup(self):
+        req = request()
+        waiver = {key: req[key] for key in ('operation_id', 'git_sha', 'image')}
+        waiver.update(accept_data_loss_without_backup=True, scope='standard')
+        self.ops.preflight = lambda r: copy.deepcopy(waiver)
+        self.assertEqual('completed', execute(req, self.root, self.ops)['status'])
+        journal = self.read('operation.json')
+        self.assertEqual(waiver, journal['backup_waiver'])
+        self.assertIsNone(journal['backup'])
+        self.assertNotIn('authorization_ref', journal)
+        self.assertFalse(any(e.startswith('backup:') for e in self.effects()))
+        self.assertIn('deploy:' + NEW + ':False', self.effects())
+
+    def test_standard_waiver_cannot_be_reused_for_another_release_or_cutover(self):
+        req = request()
+        waiver = {key: req[key] for key in ('operation_id', 'git_sha', 'image')}
+        waiver.update(accept_data_loss_without_backup=True, scope='standard')
+        for key, bad in [('operation_id', 'other'), ('git_sha', 'f'*40), ('image', OLD),
+                         ('accept_data_loss_without_backup', False), ('scope', 'first-cutover')]:
+            with self.subTest(field=key):
+                wrong = {**waiver, key: bad}
+                self.ops.preflight = lambda r: wrong
+                with self.assertRaises(ReleaseValidationError): execute(req, self.root, self.ops)
+                self.assertFalse((self.root / 'operation.json').exists())
+        self.assertFalse(any(e.startswith('deploy:') for e in self.effects()))
+
     def test_waiver_cannot_authorize_other_release_or_standard_update(self):
         req, waiver = self.waived_cutover()
         for key, bad in [('operation_id', 'other'), ('git_sha', 'f'*40), ('image', OLD),
