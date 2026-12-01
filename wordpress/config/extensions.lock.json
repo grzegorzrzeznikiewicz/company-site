@@ -34,7 +34,7 @@
       "slug": "wp-consent-api",
       "version": "2.1.0",
       "source": "https://downloads.wordpress.org/plugin/wp-consent-api.2.1.0.zip",
-      "sha256": "3714cf615d51f854774fca791ac20d7bd584dda4f1cd425c29ad275162c9b91e",
+      "sha256": "31c28818b99ab7afe168cc22ad8aaf2e1383ec93a82b93a22416a31eb026b9f6",
       "license": "GPL-2.0-or-later",
       "requires": {
         "wordpress": "5.0",
