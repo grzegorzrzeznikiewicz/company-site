@@ -9,7 +9,7 @@ ADD --checksum=sha256:da9c8424b90fc700b09484c20a13aaa3e4ea75edd05a175bf100c6484d
     https://downloads.wordpress.org/plugin/google-site-kit.1.192.0.zip /tmp/external-extensions/google-site-kit.zip
 ADD --checksum=sha256:94df004d8de3cbdfeed523cf28a091ad9ce3690e2f7fa75b937ed1dd6b92ccc9 \
     https://downloads.wordpress.org/plugin/complianz-gdpr.7.5.9.zip /tmp/external-extensions/complianz-gdpr.zip
-ADD --checksum=sha256:3714cf615d51f854774fca791ac20d7bd584dda4f1cd425c29ad275162c9b91e \
+ADD --checksum=sha256:31c28818b99ab7afe168cc22ad8aaf2e1383ec93a82b93a22416a31eb026b9f6 \
     https://downloads.wordpress.org/plugin/wp-consent-api.2.1.0.zip /tmp/external-extensions/wp-consent-api.zip
 RUN mkdir /tmp/external-plugins \
     && for archive in /tmp/external-extensions/*.zip; do unzip -q "$archive" -d /tmp/external-plugins; done \
