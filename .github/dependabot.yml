@@ -1,0 +1,60 @@
+# Dependabot keeps the CI-only QA tooling locks and the pinned GitHub Actions
+# current. The QA dependency audit stays strict (it blocks every reported
+# advisory), so security updates must land quickly: enable "Dependabot alerts"
+# and "Dependabot security updates" in the repository settings, which open a
+# pull request as soon as an advisory is published. Version updates below run
+# weekly, grouped, and wait 7 days after a release (security updates do not).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /wordpress/qa/assets
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      qa-assets:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /wordpress/qa/e2e
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      qa-e2e:
+        patterns: ["*"]
+  - package-ecosystem: composer
+    directory: /wordpress/qa
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      qa-composer:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns: ["*"]

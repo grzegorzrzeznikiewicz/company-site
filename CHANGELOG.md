@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The production deployment workflow starts only after Quality Gates runs on
+  `main`; pull request CI no longer creates empty deployment runs.
+- Dependabot keeps the QA tooling locks (npm assets/e2e, Composer QA) and the
+  pinned GitHub Actions current; the strict QA dependency audit is unchanged.
 - Release images are built without BuildKit provenance/SBOM attestations, so
   the registry holds one plain manifest that the production host accepts
   (the CI runner's Docker started publishing an OCI index; GSWEB-24).
