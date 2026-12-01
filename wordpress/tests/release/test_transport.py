@@ -45,13 +45,16 @@ def literal_valid_manifest():
         ),
         'archive_sha256': TAR_SHA256,
         'packages': [
-            {'name': 'wordpress', 'version': '7.1.0'},
+            {'name': 'wordpress', 'version': '7.1.5'},
             {'name': 'theme/gama-software', 'version': '0.4.1'},
             {'name': 'plugin/gama-contact', 'version': '0.3.2'},
             {'name': 'plugin/gama-seo', 'version': '0.1.0'},
             {'name': 'plugin/gama-security', 'version': '0.1.1'},
             {'name': 'plugin/gama-local-mailpit', 'version': '0.1.0'},
             {'name': 'plugin/gama-mail-transport', 'version': '0.1.0'},
+            {'name': 'plugin/google-site-kit', 'version': '1.192.0'},
+            {'name': 'plugin/wp-consent-api', 'version': '2.1.0'},
+            {'name': 'plugin/complianz-gdpr', 'version': '7.5.9'},
         ],
         'evidence': [
             {

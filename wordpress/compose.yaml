@@ -32,7 +32,7 @@ services:
       start_period: 5s
 
   uploads-init:
-    image: wordpress:7.1.0-php8.4-apache
+    image: wordpress:7.1.5-php8.4-apache
     user: "0:0"
     entrypoint: ["/bin/sh", "-ec"]
     command:
@@ -41,7 +41,7 @@ services:
       - gama-wordpress-uploads:/uploads
 
   wordpress:
-    image: wordpress:7.1.0-php8.4-apache
+    image: wordpress:7.1.5-php8.4-apache
     restart: unless-stopped
     ports:
       - "127.0.0.1:${WP_HTTP_PORT}:80"
@@ -73,6 +73,9 @@ services:
       - ./plugins/gama-contact:/var/www/html/wp-content/plugins/gama-contact:ro
       - ./plugins/gama-seo:/var/www/html/wp-content/plugins/gama-seo:ro
       - ./plugins/gama-security:/var/www/html/wp-content/plugins/gama-security:ro
+      - ./.cache/extensions/google-site-kit:/var/www/html/wp-content/plugins/google-site-kit:ro
+      - ./.cache/extensions/complianz-gdpr:/var/www/html/wp-content/plugins/complianz-gdpr:ro
+      - ./.cache/extensions/wp-consent-api:/var/www/html/wp-content/plugins/wp-consent-api:ro
     depends_on:
       db:
         condition: service_healthy
@@ -113,6 +116,9 @@ services:
       - ./plugins/gama-contact:/var/www/html/wp-content/plugins/gama-contact:ro
       - ./plugins/gama-seo:/var/www/html/wp-content/plugins/gama-seo:ro
       - ./plugins/gama-security:/var/www/html/wp-content/plugins/gama-security:ro
+      - ./.cache/extensions/google-site-kit:/var/www/html/wp-content/plugins/google-site-kit:ro
+      - ./.cache/extensions/complianz-gdpr:/var/www/html/wp-content/plugins/complianz-gdpr:ro
+      - ./.cache/extensions/wp-consent-api:/var/www/html/wp-content/plugins/wp-consent-api:ro
       - ./bin/bootstrap:/usr/local/bin/gama-wordpress-bootstrap:ro
     entrypoint: ["/bin/sh", "/usr/local/bin/gama-wordpress-bootstrap"]
     depends_on:
