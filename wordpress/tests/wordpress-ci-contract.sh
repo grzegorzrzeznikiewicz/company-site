@@ -126,7 +126,7 @@ function check(all) {
     'WordPress Runtime and Restore', 'WordPress Release Regression']);
   assert.equal(ci.permissions.contents, 'read');
   assert(!JSON.stringify(ci).includes('secrets.'));
-  assert.deepEqual(wp.on.workflow_run, {workflows: ['WordPress Quality Gates'], types: ['completed']});
+  assert.deepEqual(wp.on.workflow_run, {workflows: ['WordPress Quality Gates'], types: ['completed'], branches: ['main']});
   for (const [name, workflow] of Object.entries(all)) {
     assert(workflow.jobs && workflow.on && workflow.permissions);
     const jobs = workflow.jobs;
