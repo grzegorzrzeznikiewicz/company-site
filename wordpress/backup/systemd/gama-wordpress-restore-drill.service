@@ -1,0 +1,10 @@
+[Unit]
+Description=Gama WordPress twice-monthly restore drill (GSWEB-24)
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/gama-wordpress-backup-adapter restore-drill
+TimeoutStartSec=2h
+Nice=10

@@ -15,6 +15,11 @@
 - Standard production releases can run without an off-host backup when the
   host configuration holds the owner's `standard_release_without_backup`
   record (GSWEB-24). The bound waiver is recorded in the release journal.
+- Added the off-host backup adapter for production releases (GSWEB-24):
+  encrypted restic snapshots in S3 object storage, release `preflight` and
+  `verify-backup` evidence, a daily backup timer with 30 daily + 12 monthly
+  retention, and a restore drill into an isolated `gama-restore-drill-*`
+  namespace. See `wordpress/backup/INSTALL.md`.
 
 ## 2.0.0 — WordPress only (GSWEB-30)
 
