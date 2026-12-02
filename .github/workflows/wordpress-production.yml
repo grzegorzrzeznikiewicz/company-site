@@ -3,6 +3,7 @@ on:
   workflow_run:
     workflows: [WordPress Quality Gates]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       authorization:
