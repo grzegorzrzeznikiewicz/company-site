@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- External plugin archives are built from verified copies in this repository's
+  GitHub Release `wordpress-extensions-2026-12-02` instead of
+  downloads.wordpress.org, which rebuilds a version's zip in place (GSWEB-36).
 - The production deployment workflow starts only after Quality Gates runs on
   `main`; pull request CI no longer creates empty deployment runs.
 - Dependabot keeps the QA tooling locks (npm assets/e2e, Composer QA) and the
