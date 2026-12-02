@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The production deployment workflow starts only after Quality Gates runs on
+  `main`; pull request CI no longer creates empty deployment runs.
+- Dependabot keeps the QA tooling locks (npm assets/e2e, Composer QA) and the
+  pinned GitHub Actions current; the strict QA dependency audit is unchanged.
 - Re-pinned the WP Consent API 2.1.0 archive: wordpress.org rebuilt the zip
   after the author edited readme.txt in the 2.1.0 tag (r3837360,
   2026-12-01); plugin code is unchanged and matches the SVN tag (GSWEB-36).
