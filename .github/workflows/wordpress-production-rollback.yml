@@ -77,7 +77,7 @@ jobs:
     permissions: {}
     steps:
       - name: Execute installed serialized recovery transaction
-        uses: appleboy/ssh-action@029f5b4aeeeb58fdfe1410a5d17f967dacf36262
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
         env:
           RELEASE_REQUEST: ${{ needs.prepare.outputs.request }}
         with:
