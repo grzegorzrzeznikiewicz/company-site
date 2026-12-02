@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The release TLS probe retries a WebKit navigation that ends in a generic
+  "Operation was cancelled" (seen twice on 2026-12-01/02); an accepted load or a
+  connectivity error still fails at once and a certificate error is still
+  required (GSWEB-36).
 - External plugin archives are built from verified copies in this repository's
   GitHub Release `wordpress-extensions-2026-12-02` instead of
   downloads.wordpress.org, which rebuilds a version's zip in place (GSWEB-36).
