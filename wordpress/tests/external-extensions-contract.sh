@@ -40,6 +40,7 @@ google-site-kit 1.192.0 google-site-kit.php
 wp-consent-api 2.1.0 wp-consent-api.php'
 locked="$(python3 -I - "$lock" <<'PY'
 import json
+import re
 import sys
 
 with open(sys.argv[1], encoding='utf-8') as handle:
@@ -49,10 +50,13 @@ rows = []
 for entry in lock['extensions']:
     assert entry['type'] == 'plugin', entry
     assert entry['decision'] == 'GSWEB-31', entry
-    expected_source = 'https://downloads.wordpress.org/plugin/{0}.{1}.zip'.format(entry['slug'], entry['version'])
-    assert entry['source'] == expected_source, entry
-    rows.append('{0} {1} {2} {3}'.format(
-        entry['slug'], entry['version'], main_files.get(entry['slug'], entry['slug'] + '.php'), entry['sha256']))
+    # GSWEB-36: archives come from this repository's verified release mirror,
+    # never directly from downloads.wordpress.org (its zips are rebuilt in place).
+    mirror = r'https://github\.com/grzegorzrzeznikiewicz/company-site/releases/download/wordpress-extensions-[0-9]{4}-[0-9]{2}-[0-9]{2}/'
+    assert re.fullmatch(mirror + re.escape('{0}.{1}.zip'.format(entry['slug'], entry['version'])), entry['source']), entry
+    rows.append('{0} {1} {2} {3} {4}'.format(
+        entry['slug'], entry['version'], main_files.get(entry['slug'], entry['slug'] + '.php'), entry['sha256'],
+        entry['source']))
 print('\n'.join(sorted(rows)))
 PY
 )" || fail 'extensions.lock.json entries are malformed'
@@ -65,8 +69,7 @@ if grep -Eq '\.zip|^ADD ' <<<"$final_stage"; then
   fail 'external archives must not be fetched or kept in the final image stage'
 fi
 
-while read -r slug version main_file sha256; do
-  url="https://downloads.wordpress.org/plugin/${slug}.${version}.zip"
+while read -r slug version main_file sha256 url; do
   escaped_version="${version//./\\.}"
 
   # Production image.
@@ -99,7 +102,7 @@ while read -r slug version main_file sha256; do
     grep -Fq "/usr/src/wordpress/wp-content/plugins/${slug}/${main_file}" "$candidate" ||
       fail "candidate package inventory does not read $slug from ${main_file}"
   fi
-done < <(cut -d' ' -f1-4 <<<"$locked")
+done < <(cut -d' ' -f1-5 <<<"$locked")
 
 if (cd "$REPOSITORY_ROOT" && git ls-files --error-unmatch wordpress/.cache >/dev/null 2>&1); then
   fail 'external plugin code must not be committed'

@@ -40,23 +40,45 @@ function assertCertificateFailure(error, engine) {
   return message.split('\n').at(0);
 }
 
+// WebKit on Linux sometimes aborts a rejected TLS navigation with a generic
+// "Operation was cancelled" instead of a certificate error. Retry only that
+// ambiguous outcome; any accepted load or DNS/connectivity failure still fails
+// at once, and a certificate-specific error is still required.
+const ambiguousCancellationPattern = /Operation was cancelled|frame was detached/i;
+const rejectionAttempts = 3;
+
 async function expectCertificateRejection(browserType, engine) {
   const browser = await browserType.launch();
   try {
-    const page = await browser.newPage();
     let navigationError;
-    try {
-      await page.goto(targetUrl, {
-        timeout: 15_000,
-        waitUntil: 'domcontentloaded',
-      });
-    } catch (error) {
-      navigationError = error;
+    for (let attempt = 1; attempt <= rejectionAttempts; attempt += 1) {
+      const page = await browser.newPage();
+      navigationError = undefined;
+      try {
+        await page.goto(targetUrl, {
+          timeout: 15_000,
+          waitUntil: 'domcontentloaded',
+        });
+      } catch (error) {
+        navigationError = error;
+      } finally {
+        await page.close();
+      }
+      ensure(
+        navigationError !== undefined,
+        `${engine} unexpectedly accepted ${mode} at ${targetUrl}`,
+      );
+      const message = publicError(navigationError);
+      if (
+        attempt < rejectionAttempts &&
+        !certificateFailurePattern.test(message) &&
+        !transportFailurePattern.test(message) &&
+        ambiguousCancellationPattern.test(message)
+      ) {
+        continue;
+      }
+      break;
     }
-    ensure(
-      navigationError !== undefined,
-      `${engine} unexpectedly accepted ${mode} at ${targetUrl}`,
-    );
     return {
       engine,
       result: 'rejected',

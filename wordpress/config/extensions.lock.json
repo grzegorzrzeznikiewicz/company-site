@@ -5,7 +5,7 @@
       "type": "plugin",
       "slug": "google-site-kit",
       "version": "1.192.0",
-      "source": "https://downloads.wordpress.org/plugin/google-site-kit.1.192.0.zip",
+      "source": "https://github.com/grzegorzrzeznikiewicz/company-site/releases/download/wordpress-extensions-2026-12-02/google-site-kit.1.192.0.zip",
       "sha256": "da9c8424b90fc700b09484c20a13aaa3e4ea75edd05a175bf100c6484daee064",
       "license": "Apache-2.0",
       "requires": {
@@ -19,7 +19,7 @@
       "type": "plugin",
       "slug": "complianz-gdpr",
       "version": "7.5.9",
-      "source": "https://downloads.wordpress.org/plugin/complianz-gdpr.7.5.9.zip",
+      "source": "https://github.com/grzegorzrzeznikiewicz/company-site/releases/download/wordpress-extensions-2026-12-02/complianz-gdpr.7.5.9.zip",
       "sha256": "94df004d8de3cbdfeed523cf28a091ad9ce3690e2f7fa75b937ed1dd6b92ccc9",
       "license": "GPL-2.0-or-later",
       "requires": {
@@ -33,7 +33,7 @@
       "type": "plugin",
       "slug": "wp-consent-api",
       "version": "2.1.0",
-      "source": "https://downloads.wordpress.org/plugin/wp-consent-api.2.1.0.zip",
+      "source": "https://github.com/grzegorzrzeznikiewicz/company-site/releases/download/wordpress-extensions-2026-12-02/wp-consent-api.2.1.0.zip",
       "sha256": "31c28818b99ab7afe168cc22ad8aaf2e1383ec93a82b93a22416a31eb026b9f6",
       "license": "GPL-2.0-or-later",
       "requires": {
