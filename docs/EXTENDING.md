@@ -42,7 +42,8 @@ One plugin owns one durable capability. Existing plugins: `gama-contact`
   (`google-site-kit`), Complianz (`complianz-gdpr`) and WP Consent API
   (`wp-consent-api`). Each is fetched with checksum verification at image build
   time and by `wordpress/bin/fetch-extensions` for local development, never
-  committed. A new one needs a lock entry, a Dockerfile `ADD --checksum` line,
+  committed. Archives come from this repository's verified GitHub Release
+  mirror, never directly from wordpress.org (GSWEB-36). A new one needs a lock entry, a Dockerfile `ADD --checksum` line,
   Compose mounts, a bootstrap activation and a release manifest package; the
   `external-extensions-contract.sh` test lists what is missing. An ordinary
   production release does not bootstrap, so a newly added extension must be

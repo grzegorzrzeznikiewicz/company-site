@@ -12,6 +12,27 @@ The image downloads every archive with `ADD --checksum` in
 with `wordpress/bin/fetch-extensions`. `wordpress/tests/external-extensions-contract.sh`
 keeps those places in sync. The plugin code is never committed.
 
+## Archive mirror (GSWEB-36)
+
+Builds never download from `downloads.wordpress.org`. wordpress.org rebuilds a
+version's zip in place whenever the author edits files in the SVN tag (for
+example `readme.txt`), so the same version gets a new SHA-256 and every build
+fails without any code change (seen with WP Consent API 2.1.0 on 2026-12-01).
+The lock `source` therefore points at a GitHub Release of this repository,
+`wordpress-extensions-YYYY-MM-DD`, that holds verified copies under their
+original names (`<slug>.<version>.zip`). Never delete or replace a file in a
+published mirror release; add a new dated release instead.
+
+To add or update a plugin:
+
+1. Download the zip from `downloads.wordpress.org`, compute its SHA-256 and
+   compare its unpacked content with `plugins.svn.wordpress.org/<slug>/tags/<version>`.
+2. Create a new mirror release with the verified zip(s), then download each
+   asset back from the release URL and confirm the same SHA-256.
+3. In one PR, point the lock `source`, the Dockerfile `ADD --checksum` line and
+   any other pin at the new release, and update the reviewed set in
+   `external-extensions-contract.sh` when the version changes.
+
 ## Activation: bootstrap vs. an ordinary production release
 
 `wordpress/bin/bootstrap` activates the three plugins. That covers local
